@@ -25,7 +25,7 @@ export class DeleteBudgetUseCase {
     const budget = current.getValue();
     if (!budget) return Result.failure("Orçamento não encontrado");
 
-    if (budget.version !== 0 || budget.parentId) {
+    if (budget.parentId) {
       return Result.failure(
         "Não é possível deletar pois há mais orçamentos vinculados a ele",
       );
