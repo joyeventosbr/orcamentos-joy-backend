@@ -243,7 +243,9 @@ export class DefaultBudgetLinesFactory {
         order,
         name,
         description,
-        billingType: template.billingType,
+        billingType:
+          template.billingType ??
+          (template.categoryCode.startsWith("2.") ? BillingType.VIA_NF : undefined),
         quantity: 1,
         dailyRates: 1,
         unitValue: 0,
